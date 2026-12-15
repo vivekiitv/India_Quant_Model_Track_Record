@@ -58,8 +58,10 @@ alpha/YYYYMMDD/                                        daily alpha signal (the N
 alpha/_historical/<year>/                              2011..L, one-time, historical-stamped-L
 backtest/top1000_long_only/_historical/ledger/<year>/     2011..L book-of-record, one-time
 backtest/top1000_long_only/_historical/optimizer/<year>/  2011..L targets, one-time
-live/top1000_long_only/ledger/YYYYMMDD/                daily LIVE paper book (Rs 10 crore from flat at L)
-live/top1000_long_only/optimizer_output/YYYYMMDD/      targets, keyed by TRADE date, sealed before it
+live/top1000_long_only/ledger/YYYYMMDD/                SERIES 1, 2026-08-21..2026-12-11: RETIRED (daily-rebalance
+live/top1000_long_only/optimizer_output/YYYYMMDD/        defect, CHANGELOG 2026-12-15 §1). Immutable; not the strategy.
+live/top1000_long_only/ledger_v2/YYYYMMDD/             SERIES 2: daily LIVE paper book (Rs 10 crore from flat at L),
+live/top1000_long_only/optimizer_output_v2/YYYYMMDD/     targets keyed by TRADE date, sealed before it. The record.
 verify.py                                              the reviewer tool above
 ```
 
@@ -73,6 +75,9 @@ of* `L`, not before the (already-known) returns — a frozen pre-commitment, not
 proof. Only the daily `YYYYMMDD/` folders committed forward are the strong record; within them the
 **optimizer targets** carry the strongest property (sealed before the session at which they trade).
 The `backtest/` tree is historical-only and is retired forward: the single forward walk is `live/`.
+Within `live/`, the un-suffixed folders are series 1 (retired 2026-12-15, kept because sealed) and
+the `_v2` folders are the corrected series; its shards through 2026-12-10 were sealed on 2026-12-15
+with returns already known (stamped, like `_historical/`), and are forward-sealed from then on.
 
 ## Long-only conventions
 
